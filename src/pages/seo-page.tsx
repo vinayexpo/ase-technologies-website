@@ -98,7 +98,7 @@ export function SeoPage() {
   return (
     <div className="min-h-screen bg-background">
       <SiteHeader ctaHref="/start-project.html" />
-      <main>
+      <main className="seo-refresh-page">
         <section className="seo-refresh-hero">
           <Container>
             <div className="seo-refresh-hero-inner">

@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import { serviceDetails } from "@/content/service-details";
 
 const SITE_URL = "https://asetechnologies.in";
 const DEFAULT_IMAGE = `${SITE_URL}/ase-technologies-logo.png`;
@@ -29,6 +30,21 @@ const pageMetadata: Record<string, { title: string; description: string }> = {
     description:
       "Social media content, community management and paid campaigns planned weekly and reported clearly.",
   },
+  "/answer-engine-optimization.html": {
+    title: "Answer Engine Optimization (AEO) — ASE Technologies",
+    description:
+      "Organize clear, useful answers around customer questions and improve how your expertise is understood by answer engines.",
+  },
+  "/generative-engine-optimization.html": {
+    title: "Generative Engine Optimization (GEO) — ASE Technologies",
+    description:
+      "Improve clarity, consistency and connected content to support your brand's visibility in generative search.",
+  },
+  "/paid-advertising.html": {
+    title: "Paid Advertising — ASE Technologies",
+    description:
+      "Plan and measure Google Ads and Meta Ads campaigns with clear goals, tracking and reporting.",
+  },
   "/website-designing.html": {
     title: "Website Designing — ASE Technologies",
     description:
@@ -53,11 +69,6 @@ const pageMetadata: Record<string, { title: string; description: string }> = {
     title: "ASE Academy — ASE Technologies",
     description:
       "Practical digital marketing training in SEO, social media, advertising and content.",
-  },
-  "/gallery.html": {
-    title: "ASE Office Gallery — ASE Technologies",
-    description:
-      "Office celebrations, team moments and memories from ASE Technologies.",
   },
   "/portfolio.html": {
     title: "ASE Technologies — Our Portfolio",
@@ -88,6 +99,11 @@ const pageMetadata: Record<string, { title: string; description: string }> = {
     title: "All Services — ASE Technologies",
     description:
       "Explore ASE Technologies digital marketing, website, design and SaaS services.",
+  },
+  "/service-detail.html": {
+    title: "Service Details — ASE Technologies",
+    description:
+      "Explore service details and delivery approaches from ASE Technologies.",
   },
 };
 
@@ -125,18 +141,34 @@ export function SeoMetadata() {
       });
     }
 
-    const path = window.location.pathname.endsWith("/index.html")
-      ? "/index.html"
-      : window.location.pathname === "/"
-        ? "/"
+    const pathname =
+      baseUrl !== "/" && window.location.pathname.startsWith(baseUrl)
+        ? `/${window.location.pathname.slice(baseUrl.length)}`
         : window.location.pathname;
-    const metadata = pageMetadata[path] ?? pageMetadata["/"];
+    const path = pathname.endsWith("/index.html")
+      ? "/index.html"
+      : pathname === "/"
+        ? "/"
+        : pathname;
+    const requestedService = new URLSearchParams(window.location.search).get("service") ?? "";
+    const serviceDetail = path === "/service-detail.html" ? serviceDetails[requestedService] : undefined;
+    const metadata = serviceDetail
+      ? {
+          title: `${serviceDetail.label} — ASE Technologies`,
+          description: serviceDetail.description,
+        }
+      : pageMetadata[path] ?? pageMetadata["/"];
     const canonicalUrl = `${SITE_URL}${path === "/" || path === "/index.html" ? "/" : path}`;
 
     document.documentElement.lang = "en";
     document.title = metadata.title;
     setMeta('meta[name="description"]', "name", "description", metadata.description);
-    setMeta('meta[name="robots"]', "name", "robots", "index, follow");
+    setMeta(
+      'meta[name="robots"]',
+      "name",
+      "robots",
+      path === "/service-detail.html" ? "noindex, follow" : "index, follow",
+    );
     setMeta('meta[property="og:type"]', "property", "og:type", "website");
     setMeta('meta[property="og:site_name"]', "property", "og:site_name", "ASE Technologies");
     setMeta('meta[property="og:title"]', "property", "og:title", metadata.title);

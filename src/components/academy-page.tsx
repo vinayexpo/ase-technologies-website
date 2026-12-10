@@ -139,7 +139,7 @@ export function AcademyPage() {
 
   return (
     <div className="min-h-screen bg-academy-bg text-ink">
-      <SiteHeader ctaHref="#enroll" />
+      <SiteHeader ctaHref="/start-project.html" />
       <main>
         {/* Hero section */}
         <section

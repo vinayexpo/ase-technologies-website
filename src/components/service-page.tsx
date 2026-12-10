@@ -280,7 +280,13 @@ function SectionView({ section }: { section: ServiceSection }) {
 /** A service sub-page. The theme decides the composition, the data the copy. */
 export function ServicePage({ service }: { service: ServicePageData }) {
   return (
-    <div className={cn("min-h-screen bg-background", `page-theme-${service.theme}`)}>
+    <div
+      className={cn(
+        "min-h-screen bg-background",
+        `page-theme-${service.theme}`,
+        `page-service-${service.slug}`,
+      )}
+    >
       <SiteHeader ctaHref="/start-project.html" />
       <main>
         <section className="svc-hero">

@@ -1,7 +1,10 @@
 import type { ReactNode } from "react";
 import {
+  AeoPageArt,
   BrandPageArt,
   ContentPageArt,
+  GeoPageArt,
+  PaidAdsPageArt,
   SaasPageArt,
   SeoPageArt,
   SocialPageArt,
@@ -774,6 +777,328 @@ visual: <SaasPageArt />,
           {
             title: "We hand over",
             text: "Migration, training and a plan for the first month live.",
+          },
+        ],
+      },
+    ],
+  },
+  {
+    slug: "answer-engine-optimization",
+    nav: "AEO",
+    chapter: "Answers",
+    eyebrow: "Answer engine optimization",
+    title: "Make your expertise easy to answer",
+    lede: "Help people find clear, useful answers wherever they ask. We organize your content around real questions, strengthen the supporting information, and make your expertise easier for answer engines to understand.",
+    theme: "signals",
+    formHeading: "Plan your AEO strategy",
+    formNote:
+      "Tell us what your customers ask and where you want your expertise to show up. We will recommend practical next steps.",
+    formNeeds: [
+      "AEO content and question audit",
+      "Answer-focused content planning",
+      "Structured content improvements",
+      "A combined SEO and AEO plan",
+      "Not sure yet",
+    ],
+    promises: [
+      "A review of your existing answers and supporting pages",
+      "A prioritized plan based on your audience's questions",
+      "Recommendations that complement your SEO work",
+    ],
+    agents: {
+      title: "Answers start with listening.",
+      body: "Bring customer questions, useful pages and search insights together to spot where a clearer answer could help.",
+      label: "Answer Engine Strategy",
+      sourceIndex: 0,
+      insight: {
+        title: "The next useful page is already in your inbox.",
+        body: "Start with the questions customers keep asking.",
+      },
+      insights: [
+        {
+          title: "A common customer question has no clear page answer.",
+          body: "Create a focused explanation that directly addresses it.",
+        },
+        {
+          title: "Several pages answer the same question differently.",
+          body: "Align the information and point readers to one trusted source.",
+        },
+        {
+          title: "Useful answers are buried beneath broad introductions.",
+          body: "Bring the direct response forward, then add supporting detail.",
+        },
+      ],
+    },
+    visual: <AeoPageArt />,
+    sections: [
+      {
+        kind: "list",
+        title: "What we improve",
+        intro:
+          "Answer engine optimization begins with helpful information and a clear path to it.",
+        items: [
+          {
+            icon: <MessageIcon className="size-5" aria-hidden="true" />,
+            title: "Customer questions",
+            text: "Find the questions your audience asks and group them by intent and stage.",
+          },
+          {
+            icon: <SearchIcon className="size-5" aria-hidden="true" />,
+            title: "Direct, useful answers",
+            text: "Shape clear explanations supported by accurate details and relevant context.",
+          },
+          {
+            icon: <GlobeIcon className="size-5" aria-hidden="true" />,
+            title: "Content structure",
+            text: "Make pages easier to scan with meaningful headings and connected information.",
+          },
+          {
+            icon: <ShieldCheckIcon className="size-5" aria-hidden="true" />,
+            title: "Trust and consistency",
+            text: "Keep business facts and expertise consistent across the pages people rely on.",
+          },
+        ],
+      },
+      {
+        kind: "checklist",
+        title: "A practical AEO foundation",
+        items: [
+          "Question research based on your customers and services",
+          "Clear answers written for people first",
+          "Relevant supporting pages and internal links",
+          "Accurate, consistent business information",
+          "A prioritized plan that works alongside SEO",
+        ],
+      },
+      {
+        kind: "steps",
+        title: "How the work runs",
+        items: [
+          {
+            title: "We listen",
+            text: "Review your audience, existing content and recurring questions.",
+          },
+          {
+            title: "We organize",
+            text: "Map questions to useful pages and identify the gaps to address first.",
+          },
+          {
+            title: "We improve",
+            text: "Refine content structure and review what is becoming easier to find.",
+          },
+        ],
+      },
+    ],
+  },
+  {
+    slug: "generative-engine-optimization",
+    nav: "GEO",
+    chapter: "Generative discovery",
+    eyebrow: "Generative engine optimization",
+    title: "Give generative search a source worth citing",
+    lede: "Generative search draws on information it can understand and trust. We help make your expertise, services and supporting content clear, consistent and well connected across your digital presence.",
+    theme: "editorial",
+    formHeading: "Explore a GEO plan",
+    formNote:
+      "Share your website and the topics your business wants to be known for. We will outline opportunities to strengthen your presence in generative discovery.",
+    formNeeds: [
+      "A generative search visibility review",
+      "Topical content planning",
+      "Website and entity clarity improvements",
+      "A combined SEO, AEO and GEO plan",
+      "Not sure yet",
+    ],
+    promises: [
+      "A review of how clearly your expertise is represented",
+      "A focused set of content and site recommendations",
+      "A practical plan without promises of guaranteed citations",
+    ],
+    agents: {
+      title: "Make your expertise connect.",
+      body: "Connect your core topics, supporting pages and business details so people and search systems can follow what you know.",
+      label: "Generative Search Strategy",
+      sourceIndex: 0,
+      insight: {
+        title: "Your strongest proof needs a clearer path.",
+        body: "Connect the expertise to the pages that support it.",
+      },
+      insights: [
+        {
+          title: "Important topics are spread across disconnected pages.",
+          body: "Build a clearer structure around your main areas of expertise.",
+        },
+        {
+          title: "Service descriptions differ across your website.",
+          body: "Use consistent, specific information wherever customers discover you.",
+        },
+        {
+          title: "Helpful content lacks links to its supporting evidence.",
+          body: "Connect useful explanations to relevant services and proof.",
+        },
+      ],
+    },
+    visual: <GeoPageArt />,
+    sections: [
+      {
+        kind: "mosaic",
+        title: "What GEO brings together",
+        items: [
+          {
+            title: "Clear expertise",
+            text: "Describe what your business does, who it helps and what makes your knowledge relevant.",
+          },
+          {
+            title: "Connected topics",
+            text: "Build useful paths between core services, supporting guides and related questions.",
+          },
+          {
+            title: "Consistent details",
+            text: "Keep names, services, locations and key business facts aligned across your presence.",
+          },
+          {
+            title: "Evidence and context",
+            text: "Support claims with clear explanations, examples and trustworthy source material.",
+          },
+          {
+            title: "Useful publishing",
+            text: "Prioritize original content that answers a real need instead of publishing for volume.",
+          },
+        ],
+      },
+      {
+        kind: "checklist",
+        title: "A grounded GEO approach",
+        items: [
+          "Review how your expertise and services are described",
+          "Identify topics that need stronger supporting content",
+          "Improve internal links and page relationships",
+          "Align business information across key pages",
+          "Measure visibility signals without guaranteeing AI citations",
+        ],
+      },
+      {
+        kind: "steps",
+        title: "How we build the foundation",
+        items: [
+          {
+            title: "Review",
+            text: "Understand your business, audience, site and existing content.",
+          },
+          {
+            title: "Structure",
+            text: "Organize important topics and connect them to useful information.",
+          },
+          {
+            title: "Refine",
+            text: "Improve clarity, consistency and content based on what you learn.",
+          },
+        ],
+      },
+    ],
+  },
+  {
+    slug: "paid-advertising",
+    nav: "Paid Ads",
+    chapter: "Performance",
+    eyebrow: "Paid advertising",
+    title: "Put your budget where intent is",
+    lede: "Reach the right people with Google Ads and Meta Ads planned around your goals. We help shape the campaign, creative, tracking and reporting so you can understand what your spend is doing.",
+    theme: "board",
+    formHeading: "Plan a paid campaign",
+    formNote:
+      "Tell us what you want the campaign to achieve, which audience you need to reach and what channels you are considering.",
+    formNeeds: [
+      "Google Search or Display Ads",
+      "Facebook or Instagram Ads",
+      "Campaign planning and setup",
+      "Conversion tracking and reporting",
+      "Not sure yet",
+    ],
+    promises: [
+      "A campaign plan tied to your stated business goal",
+      "Clear tracking and reporting recommendations",
+      "Budget and scope discussed before any campaign begins",
+    ],
+    agents: {
+      title: "Spend with a clear signal.",
+      body: "Bring campaign activity, landing pages and enquiry outcomes into the same conversation to identify what deserves attention next.",
+      label: "Campaign Insights",
+      sourceIndex: 1,
+      insight: {
+        title: "A campaign click is only the first signal.",
+        body: "Connect traffic to the action that matters.",
+      },
+      insights: [
+        {
+          title: "A campaign sends visitors to a page with a different message.",
+          body: "Align the landing-page promise with the ad that brought them there.",
+        },
+        {
+          title: "Enquiry tracking is unclear across campaign sources.",
+          body: "Review the conversion setup before comparing channel performance.",
+        },
+        {
+          title: "One audience responds to a different creative angle.",
+          body: "Use the signal to guide the next focused creative test.",
+        },
+      ],
+    },
+    visual: <PaidAdsPageArt />,
+    sections: [
+      {
+        kind: "list",
+        title: "Campaigns we support",
+        intro:
+          "Choose channels based on your audience, offer and goals—not a one-size-fits-all media mix.",
+        items: [
+          {
+            icon: <SearchIcon className="size-5" aria-hidden="true" />,
+            title: "Google Search Ads",
+            text: "Reach people searching for relevant products or services with focused campaign structure and messaging.",
+          },
+          {
+            icon: <GlobeIcon className="size-5" aria-hidden="true" />,
+            title: "Google Display Ads",
+            text: "Plan display campaigns to support awareness or reconnect with relevant audiences.",
+          },
+          {
+            icon: <ThreeStarsIcon className="size-5" aria-hidden="true" />,
+            title: "Meta Ads",
+            text: "Use Facebook and Instagram campaign creative to reach and engage selected audiences.",
+          },
+          {
+            icon: <GraphUpIcon className="size-5" aria-hidden="true" />,
+            title: "Measurement and reporting",
+            text: "Review campaign activity and agreed conversion signals in plain language.",
+          },
+        ],
+      },
+      {
+        kind: "checklist",
+        title: "What we plan together",
+        items: [
+          "Campaign objective, audience and channel selection",
+          "Budget allocation and the scope of each campaign",
+          "Ad copy and creative that match the offer",
+          "Landing page and conversion tracking requirements",
+          "Ongoing review and clear performance reporting",
+        ],
+      },
+      {
+        kind: "steps",
+        title: "From brief to campaign",
+        items: [
+          {
+            title: "Set the goal",
+            text: "Agree what the campaign should achieve and how it will be measured.",
+          },
+          {
+            title: "Build and check",
+            text: "Prepare the audience, messaging, creative and tracking before launch.",
+          },
+          {
+            title: "Review and improve",
+            text: "Use campaign results to guide considered changes and next steps.",
           },
         ],
       },

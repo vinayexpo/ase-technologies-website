@@ -103,7 +103,7 @@ export function ContactPage() {
 
   return (
     <div className="contact-page min-h-screen bg-background text-on-surface">
-      <SiteHeader ctaHref="/contact.html" />
+      <SiteHeader ctaHref="/start-project.html" />
       <main>
         {/* Hero */}
         <section className="contact-hero relative isolate overflow-hidden bg-background py-20 md:py-28">

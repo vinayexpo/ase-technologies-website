@@ -22,36 +22,42 @@ const channels = [
     title: "Search Engine Optimization",
     line: "Technical SEO and content that help customers find you.",
     tag: "Rank higher, get found",
+    href: "/search-engine-optimization.html",
   },
   {
     icon: MessageIcon,
     title: "Answer Engine Optimization",
     line: "Clear answers AI assistants can confidently cite.",
     tag: "Be the answer AI gives",
+    href: "/answer-engine-optimization.html",
   },
   {
     icon: GlobeIcon,
     title: "Generative Engine Optimization",
     line: "Structured content that helps generative engines cite you.",
     tag: "Be the source AI cites",
+    href: "/generative-engine-optimization.html",
   },
   {
     icon: ThreeStarsIcon,
     title: "Social Media Marketing",
     line: "Useful content that builds community and conversation.",
     tag: "Plan, post and grow",
+    href: "/social-media-marketing.html",
   },
   {
     icon: MegaphoneIcon,
-    title: "Meta Ads",
-    line: "Creative-led ads for Facebook and Instagram.",
+    title: "Paid Social Ads",
+    line: "Creative-led campaigns for Facebook and Instagram.",
     tag: "Facebook and Instagram",
+    href: "/paid-advertising.html",
   },
   {
     icon: GraphUpIcon,
     title: "Google Ads",
     line: "Search and display managed to your agreed cost per enquiry.",
     tag: "Search and display",
+    href: "/paid-advertising.html",
   },
 ];
 
@@ -84,6 +90,21 @@ const subPages = [
     href: "/social-media-marketing.html",
     title: "Social media marketing",
     line: "Content, community and paid social run weekly, in your voice.",
+  },
+  {
+    href: "/answer-engine-optimization.html",
+    title: "Answer engine optimization",
+    line: "Clear, useful answers organized around real customer questions.",
+  },
+  {
+    href: "/generative-engine-optimization.html",
+    title: "Generative engine optimization",
+    line: "Connect your expertise and content for generative discovery.",
+  },
+  {
+    href: "/paid-advertising.html",
+    title: "Paid advertising",
+    line: "Plan and measure Google and Meta advertising campaigns.",
   },
   {
     href: "/content-marketing.html",
@@ -131,7 +152,7 @@ export function DigitalMarketingPage() {
                       delay={index * 80}
                       className="digital-channel-reveal"
                     >
-                      <a href="#lead" className="digital-channel-card">
+                      <a href={channel.href} className="digital-channel-card">
                         <span className="digital-channel-card-head">
                           <span className="digital-channel-icon">
                             <Icon className="size-5" aria-hidden="true" />
@@ -194,11 +215,11 @@ export function DigitalMarketingPage() {
             <p className="section-eyebrow">Go deeper</p>
             <Reveal>
               <h2 className="mt-5 max-w-[20ch] text-headline-lg text-on-surface">
-                One service, three pages
+                Explore every channel
               </h2>
             </Reveal>
 
-            <ul className="mt-10 grid gap-5 md:grid-cols-3">
+            <ul className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
               {subPages.map((page) => (
                 <li key={page.href}>
                   <Reveal delay={0} className="h-full">
@@ -251,9 +272,11 @@ export function DigitalMarketingPage() {
                     serviceName="digital marketing"
                     needs={[
                       "SEO",
+                      "AEO",
+                      "GEO",
                       "Social media",
                       "Content marketing",
-                      "Paid ads",
+                      "Paid advertising",
                       "All of it",
                       "Not sure yet",
                     ]}

@@ -8,6 +8,15 @@ import {
 import { buttonClasses } from "@/components/ui/button-variants";
 import { cn } from "@/lib/utils";
 
+const digitalMarketingChildren = [
+  { href: "/search-engine-optimization.html", label: "Search engine optimization (SEO)" },
+  { href: "/social-media-marketing.html", label: "Social media marketing (SMM)" },
+  { href: "/answer-engine-optimization.html", label: "Answer engine optimization (AEO)" },
+  { href: "/generative-engine-optimization.html", label: "Generative engine optimization (GEO)" },
+  { href: "/paid-advertising.html", label: "Paid ads" },
+  { href: "/content-marketing.html", label: "Content marketing" },
+];
+
 const services: {
   href: string;
   label: string;
@@ -22,12 +31,8 @@ const services: {
   {
     href: "/digital-marketing.html",
     label: "Digital marketing",
-    description: "SEO, AEO, GEO, social and ads",
-    children: [
-      { href: "/search-engine-optimization.html", label: "Search engine optimization" },
-      { href: "/social-media-marketing.html", label: "Social media marketing" },
-      { href: "/content-marketing.html", label: "Content marketing" },
-    ],
+    description: "SEO, SMM, AEO, GEO and Ads",
+    children: digitalMarketingChildren,
   },
   {
     href: "/website-designing.html",
@@ -42,7 +47,7 @@ const services: {
   {
     href: "/saas-products.html",
     label: "SaaS products",
-    description: "Software for real estate, schools and care teams",
+    description: "School, property, healthcare, ecommerce, restaurant and custom software",
   },
 ];
 
@@ -61,9 +66,6 @@ const navLinks = [
 const mobileLinks: { href: string; label: string; child?: boolean }[] = [
   { href: "/all-services.html", label: "All services" },
   { href: "/digital-marketing.html", label: "Digital marketing" },
-  { href: "/search-engine-optimization.html", label: "Search engine optimization", child: true },
-  { href: "/social-media-marketing.html", label: "Social media marketing", child: true },
-  { href: "/content-marketing.html", label: "Content marketing", child: true },
   { href: "/website-designing.html", label: "Website designing" },
   { href: "/graphic-designing.html", label: "Graphic designing" },
   { href: "/saas-products.html", label: "SaaS products" },
@@ -78,6 +80,7 @@ export function SiteHeader({ ctaHref = "/start-project.html" }: { ctaHref?: stri
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
+  const [digitalMarketingOpen, setDigitalMarketingOpen] = useState(false);
   const [aboutOpen, setAboutOpen] = useState(false);
   const sheetRef = useRef<HTMLDivElement>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
@@ -99,6 +102,7 @@ export function SiteHeader({ ctaHref = "/start-project.html" }: { ctaHref?: stri
     function onKeyDown(event: KeyboardEvent) {
       if (event.key === "Escape") {
         setMenuOpen(false);
+        setDigitalMarketingOpen(false);
         toggleRef.current?.focus();
         return;
       }
@@ -151,11 +155,15 @@ export function SiteHeader({ ctaHref = "/start-project.html" }: { ctaHref?: stri
             <div
               className="relative"
               onMouseEnter={() => setServicesOpen(true)}
-              onMouseLeave={() => setServicesOpen(false)}
+              onMouseLeave={() => {
+                setServicesOpen(false);
+                setDigitalMarketingOpen(false);
+              }}
               onFocusCapture={() => setServicesOpen(true)}
               onBlurCapture={(event) => {
                 if (!event.currentTarget.contains(event.relatedTarget as Node)) {
                   setServicesOpen(false);
+                  setDigitalMarketingOpen(false);
                 }
               }}
             >
@@ -163,7 +171,10 @@ export function SiteHeader({ ctaHref = "/start-project.html" }: { ctaHref?: stri
                 type="button"
                 aria-expanded={servicesOpen}
                 aria-haspopup="true"
-                onClick={() => setServicesOpen((value) => !value)}
+                onClick={() => {
+                  if (servicesOpen) setDigitalMarketingOpen(false);
+                  setServicesOpen(!servicesOpen);
+                }}
                 className="inline-flex h-11 w-auto items-center justify-center gap-1.5 whitespace-nowrap rounded-full px-2 py-2 text-[16px] font-normal leading-6 text-on-surface transition-[background-color] duration-200 hover:bg-on-surface/5"
               >
                 Services
@@ -187,33 +198,65 @@ export function SiteHeader({ ctaHref = "/start-project.html" }: { ctaHref?: stri
               >
                 {services.map((service) => (
                   <div key={service.href}>
-                    <a
-                      href={service.href}
-                      className="block rounded-xl px-3 py-2.5 transition-colors duration-150 hover:bg-surface-container"
-                    >
-                      <span>
-                        <span className="block text-body-md font-semibold text-on-surface">
-                          {service.label}
-                        </span>
-                        <span className="mt-0.5 block text-sm text-on-surface-variant">
-                          {service.description}
-                        </span>
-                      </span>
-                    </a>
-
                     {service.children ? (
-                      <ul className="mb-2 ml-3 border-l border-outline-variant py-0.5 pl-3">
-                        {service.children.map((child) => (
-                          <li key={child.href}>
-                            <a
-                              href={child.href}
-                              className="block rounded-lg px-2.5 py-2 text-sm text-on-surface-variant transition-colors duration-150 hover:bg-surface-container hover:text-on-surface"
-                            >
-                              {child.label}
-                            </a>
-                          </li>
-                        ))}
-                      </ul>
+                      <>
+                        <button
+                          type="button"
+                          aria-expanded={digitalMarketingOpen}
+                          aria-controls="digital-marketing-submenu"
+                          onClick={() =>
+                            setDigitalMarketingOpen((value) => !value)
+                          }
+                          className="flex w-full items-center justify-between rounded-xl px-3 py-2.5 text-left transition-colors duration-150 hover:bg-surface-container"
+                        >
+                          <span>
+                            <span className="block text-body-md font-semibold text-on-surface">
+                              {service.label}
+                            </span>
+                            <span className="mt-0.5 block text-sm text-on-surface-variant">
+                              {service.description}
+                            </span>
+                          </span>
+                          <NavArrowDownIcon
+                            className={cn(
+                              "ml-3 size-4 shrink-0 transition-transform duration-200",
+                              digitalMarketingOpen && "rotate-180",
+                            )}
+                            aria-hidden="true"
+                          />
+                        </button>
+                        <ul
+                          id="digital-marketing-submenu"
+                          hidden={!digitalMarketingOpen}
+                          className="mb-2 ml-3 border-l border-outline-variant py-0.5 pl-3"
+                        >
+                          {service.children.map((child) => (
+                            <li key={child.href}>
+                              <a
+                                href={child.href}
+                                className="block rounded-lg px-2.5 py-2 text-sm text-on-surface-variant transition-colors duration-150 hover:bg-surface-container hover:text-on-surface"
+                              >
+                                {child.label}
+                              </a>
+                            </li>
+                          ))}
+                        </ul>
+                      </>
+                    ) : null}
+                    {!service.children ? (
+                      <a
+                        href={service.href}
+                        className="block rounded-xl px-3 py-2.5 transition-colors duration-150 hover:bg-surface-container"
+                      >
+                        <span>
+                          <span className="block text-body-md font-semibold text-on-surface">
+                            {service.label}
+                          </span>
+                          <span className="mt-0.5 block text-sm text-on-surface-variant">
+                            {service.description}
+                          </span>
+                        </span>
+                      </a>
                     ) : null}
                   </div>
                 ))}
@@ -226,9 +269,19 @@ export function SiteHeader({ ctaHref = "/start-project.html" }: { ctaHref?: stri
                   <a
                     key={link.href}
                     href={link.href}
-                    className="inline-flex h-11 w-auto items-center justify-center whitespace-nowrap rounded-full px-2 py-2 text-[16px] font-normal leading-6 text-on-surface transition-[background-color] duration-200 hover:bg-on-surface/5"
+                    className={cn(
+                      "inline-flex h-11 w-auto items-center justify-center whitespace-nowrap rounded-full px-2 py-2 text-[16px] font-normal leading-6 text-on-surface transition-[background-color,color,box-shadow,transform] duration-200 hover:bg-on-surface/5",
+                      link.href === "/ase-academy.html" &&
+                        "academy-nav-link group bg-primary-container px-4 font-semibold text-on-primary-container shadow-sm hover:bg-primary hover:text-on-primary",
+                    )}
                   >
                     {link.label}
+                    {link.href === "/ase-academy.html" ? (
+                      <NavArrowRightIcon
+                        className="size-4 transition-transform duration-200 group-hover:translate-x-0.5"
+                        aria-hidden="true"
+                      />
+                    ) : null}
                   </a>
                 );
               }
@@ -322,7 +375,10 @@ export function SiteHeader({ ctaHref = "/start-project.html" }: { ctaHref?: stri
             aria-expanded={menuOpen}
             aria-controls="mobile-menu"
             aria-label={menuOpen ? "Close menu" : "Open menu"}
-            onClick={() => setMenuOpen((value) => !value)}
+            onClick={() => {
+              if (menuOpen) setDigitalMarketingOpen(false);
+              setMenuOpen(!menuOpen);
+            }}
             className="flex size-10 items-center justify-center rounded-full text-on-surface transition-[background-color] duration-200 hover:bg-on-surface/5 lg:hidden"
           >
             {menuOpen ? (
@@ -343,20 +399,70 @@ export function SiteHeader({ ctaHref = "/start-project.html" }: { ctaHref?: stri
           className="fixed inset-x-0 bottom-0 top-[5.5rem] z-50 overflow-y-auto bg-white px-4 py-4 lg:hidden"
         >
           <nav aria-label="Mobile" className="flex flex-col">
-            {mobileLinks.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                onClick={() => setMenuOpen(false)}
-                className={cn(
-                  "rounded-md px-3 py-4 text-title-lg text-on-surface transition-[background-color] duration-150 hover:bg-on-surface/5",
-                  link.child &&
-                    "py-2 pl-7 text-body-md text-on-surface-variant",
-                )}
-              >
-                {link.label}
-              </a>
-            ))}
+            {mobileLinks.map((link) =>
+              link.href === "/digital-marketing.html" ? (
+                <div key={link.href}>
+                  <button
+                    type="button"
+                    aria-expanded={digitalMarketingOpen}
+                    aria-controls="mobile-digital-marketing-submenu"
+                    onClick={() =>
+                      setDigitalMarketingOpen((value) => !value)
+                    }
+                    className="flex w-full items-center justify-between rounded-md px-3 py-4 text-left text-title-lg text-on-surface transition-[background-color] duration-150 hover:bg-on-surface/5"
+                  >
+                    {link.label}
+                    <NavArrowDownIcon
+                      className={cn(
+                        "size-4 transition-transform duration-200",
+                        digitalMarketingOpen && "rotate-180",
+                      )}
+                      aria-hidden="true"
+                    />
+                  </button>
+                  <div
+                    id="mobile-digital-marketing-submenu"
+                    hidden={!digitalMarketingOpen}
+                    className="ml-3 border-l border-outline-variant pl-3"
+                  >
+                    {digitalMarketingChildren.map((child) => (
+                      <a
+                        key={child.href}
+                        href={child.href}
+                        onClick={() => {
+                          setMenuOpen(false);
+                          setDigitalMarketingOpen(false);
+                        }}
+                        className="block rounded-md px-3 py-2 text-body-md text-on-surface-variant transition-[background-color] duration-150 hover:bg-on-surface/5"
+                      >
+                        {child.label}
+                      </a>
+                    ))}
+                  </div>
+                </div>
+              ) : (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  onClick={() => setMenuOpen(false)}
+                  className={cn(
+                    "rounded-md px-3 py-4 text-title-lg text-on-surface transition-[background-color,transform] duration-150 hover:bg-on-surface/5",
+                    link.child &&
+                      "py-2 pl-7 text-body-md text-on-surface-variant",
+                    link.href === "/ase-academy.html" &&
+                      "academy-nav-link group my-1 w-fit rounded-full bg-primary-container px-5 py-3 font-semibold text-on-primary-container hover:bg-primary hover:text-on-primary",
+                  )}
+                >
+                  {link.label}
+                  {link.href === "/ase-academy.html" ? (
+                    <NavArrowRightIcon
+                      className="size-4 transition-transform duration-200 group-hover:translate-x-0.5"
+                      aria-hidden="true"
+                    />
+                  ) : null}
+                </a>
+              ),
+            )}
             <a
               href={ctaHref}
               onClick={() => setMenuOpen(false)}

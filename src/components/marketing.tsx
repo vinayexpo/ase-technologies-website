@@ -23,13 +23,13 @@ const services = [
     icon: MessageIcon,
     title: "Answer Engine Optimization",
     line: "Win the spot AI reads first.",
-    href: "/digital-marketing.html",
+    href: "/answer-engine-optimization.html",
   },
   {
     icon: GlobeIcon,
     title: "Generative Engine Optimization",
     line: "Get cited where AI writes.",
-    href: "/digital-marketing.html",
+    href: "/generative-engine-optimization.html",
   },
   {
     icon: ThreeStarsIcon,
@@ -41,13 +41,13 @@ const services = [
     icon: MegaphoneIcon,
     title: "Meta Ads",
     line: "Facebook and Instagram, well aimed.",
-    href: "/digital-marketing.html",
+    href: "/paid-advertising.html",
   },
   {
     icon: GraphUpIcon,
     title: "Google Ads",
     line: "Show up while intent is live.",
-    href: "/digital-marketing.html",
+    href: "/paid-advertising.html",
   },
 ];
 

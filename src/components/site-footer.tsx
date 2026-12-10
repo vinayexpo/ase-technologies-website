@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import { Container } from "@/components/ui/container";
 import { cn } from "@/lib/utils";
 
@@ -5,6 +6,9 @@ const serviceLinks = [
   { href: "/digital-marketing.html", label: "Digital marketing" },
   { href: "/search-engine-optimization.html", label: "Search engine optimization" },
   { href: "/social-media-marketing.html", label: "Social media marketing" },
+  { href: "/answer-engine-optimization.html", label: "Answer engine optimization (AEO)" },
+  { href: "/generative-engine-optimization.html", label: "Generative engine optimization (GEO)" },
+  { href: "/paid-advertising.html", label: "Paid advertising" },
   { href: "/content-marketing.html", label: "Content marketing" },
   { href: "/website-designing.html", label: "Website designing" },
   { href: "/graphic-designing.html", label: "Graphic designing" },
@@ -14,12 +18,20 @@ const serviceLinks = [
 const companyLinks = [
   { href: "/all-services.html", label: "All services" },
   { href: "/careers.html", label: "Careers" },
-  { href: "/#how-it-works", label: "How we work" },
   { href: "/#faq", label: "FAQ" },
-  { href: "/digital-marketing.html", label: "Start a campaign" },
+  { href: "/start-project.html", label: "Start a campaign" },
 ];
 
 export function SiteFooter() {
+  const [showBackToTop, setShowBackToTop] = useState(false);
+
+  useEffect(() => {
+    const updateVisibility = () => setShowBackToTop(window.scrollY > 320);
+    updateVisibility();
+    window.addEventListener("scroll", updateVisibility, { passive: true });
+    return () => window.removeEventListener("scroll", updateVisibility);
+  }, []);
+
   return (
     <footer className="bg-surface-container-low">
       <Container className="pb-10 pt-16 md:pt-20">
@@ -154,6 +166,33 @@ export function SiteFooter() {
           <p>© 2026 ASE Technologies</p>
         </div>
       </Container>
+      {showBackToTop ? (
+        <button
+          type="button"
+          aria-label="Back to top"
+          title="Back to top"
+          onClick={() =>
+            window.scrollTo({
+              top: 0,
+              behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+                ? "auto"
+                : "smooth",
+            })
+          }
+          className="fixed bottom-24 right-5 z-50 grid size-12 place-items-center rounded-full bg-primary text-on-primary shadow-lg transition hover:-translate-y-1 hover:shadow-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary"
+        >
+          <svg
+            viewBox="0 0 24 24"
+            className="size-5"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            aria-hidden="true"
+          >
+            <path strokeLinecap="round" strokeLinejoin="round" d="M12 19V5m-7 7 7-7 7 7" />
+          </svg>
+        </button>
+      ) : null}
     </footer>
   );
 }

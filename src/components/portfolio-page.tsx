@@ -154,7 +154,7 @@ const projects = [
 export function PortfolioPage() {
   return (
     <div className="portfolio-page min-h-screen bg-background text-on-surface">
-      <SiteHeader ctaHref="/portfolio.html" />
+      <SiteHeader ctaHref="/start-project.html" />
       <main>
         {/* Hero */}
         <section className="portfolio-hero relative isolate overflow-hidden py-24 md:py-40 bg-white">

@@ -26,6 +26,14 @@ ASE Technologies provides:
 
 SEO is offered alongside Answer Engine Optimization and Generative Engine Optimization, helping brands remain discoverable in traditional search and AI-assisted answers.
 
+### Answer Engine Optimization
+
+Answer engine optimization organizes accurate, useful answers around customer questions and strengthens the content and structure that support them.
+
+### Generative Engine Optimization
+
+Generative engine optimization improves the clarity, consistency and connections between business expertise and supporting content for generative search discovery. Visibility and citations are not guaranteed.
+
 ### Social Media Marketing
 
 Social media services include channel planning, content creation, posting, paid campaigns and community management across relevant channels, including Facebook and Instagram.
@@ -137,6 +145,9 @@ ASE Technologies states that it serves clients in:
 - Digital marketing: https://asetechnologies.in/digital-marketing.html
 - SEO: https://asetechnologies.in/search-engine-optimization.html
 - Social media marketing: https://asetechnologies.in/social-media-marketing.html
+- Answer engine optimization: https://asetechnologies.in/answer-engine-optimization.html
+- Generative engine optimization: https://asetechnologies.in/generative-engine-optimization.html
+- Paid advertising: https://asetechnologies.in/paid-advertising.html
 - Content marketing: https://asetechnologies.in/content-marketing.html
 - Website design: https://asetechnologies.in/website-designing.html
 - Graphic design: https://asetechnologies.in/graphic-designing.html
@@ -145,7 +156,6 @@ ASE Technologies states that it serves clients in:
 - About: https://asetechnologies.in/about.html
 - Careers: https://asetechnologies.in/careers.html
 - Portfolio: https://asetechnologies.in/portfolio.html
-- Gallery: https://asetechnologies.in/gallery.html
 - Academy: https://asetechnologies.in/ase-academy.html
 - Contact: https://asetechnologies.in/contact.html
 - Start a project: https://asetechnologies.in/start-project.html

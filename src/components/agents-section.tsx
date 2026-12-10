@@ -4,7 +4,7 @@ import { Reveal } from "@/components/reveal";
 import { Container } from "@/components/ui/container";
 import { cn } from "@/lib/utils";
 
-type Glyph = "instagram" | "ads" | "meta" | "search" | "drive";
+type Glyph = "instagram" | "ads" | "meta" | "search" | "linkedin";
 
 type Source = {
   label: string;
@@ -18,7 +18,7 @@ const sources: Source[] = [
   { label: "Instagram", tint: "#E1306C", glyph: "instagram" },
   { label: "Google Ads", tint: "#FBBC04", glyph: "ads" },
   { label: "Meta Ads", tint: "#0668E1", glyph: "meta" },
-  { label: "Google Drive", tint: "#0F9D58", glyph: "drive" },
+  { label: "LinkedIn Ads", tint: "#0A66C2", glyph: "linkedin" },
 ];
 
 const CYCLE_MS = 3600;
@@ -72,19 +72,12 @@ function BrandIcon({ glyph }: { glyph: Glyph }) {
           strokeLinejoin="round"
         />
       ) : null}
-      {glyph === "drive" ? (
+      {glyph === "linkedin" ? (
         <>
+          <rect x="2" y="2" width="20" height="20" rx="3" fill="#0A66C2" />
           <path
-            fill="#00832D"
-            d="M7.71 3.5 1.15 15 4.58 21 11.13 9.5 7.71 3.5z"
-          />
-          <path
-            fill="#FFBA00"
-            d="M8.58 2h6.84l6.86 12h-6.85L8.58 2z"
-          />
-          <path
-            fill="#2684FC"
-            d="m9.73 15-3.43 6h13.12l3.43-6H9.73z"
+            fill="#fff"
+            d="M6.7 9.2h2.7v8.1H6.7zm1.35-3.5a1.55 1.55 0 1 1 0 3.1 1.55 1.55 0 0 1 0-3.1M11 9.2h2.6v1.1h.04c.36-.68 1.23-1.4 2.54-1.4 2.72 0 3.22 1.79 3.22 4.12v4.28h-2.7v-3.8c0-.88-.02-2.01-1.23-2.01s-1.42.96-1.42 1.95v3.86H11z"
           />
         </>
       ) : null}

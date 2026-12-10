@@ -323,3 +323,119 @@ export function SaasPageArt() {
     </svg>
   );
 }
+
+/** Answer engines: a clear response surfaced from a real customer question. */
+export function AeoPageArt() {
+  return (
+    <svg className="pa" viewBox="0 0 400 400" aria-hidden="true" focusable="false">
+      <rect className="pa-fill-soft" x="30" y="46" width="340" height="308" rx="32" />
+      <g className="pa-pop" style={delay(120)}>
+        <rect className="pa-fill-bright pa-stroke" x="54" y="72" width="292" height="92" rx="22" />
+        <circle className="pa-fill-primary" cx="91" cy="118" r="20" />
+        <text className="pa-text" x="91" y="125" textAnchor="middle">?</text>
+        <line className="pa-line" x1="128" y1="107" x2="310" y2="107" strokeWidth={6} />
+        <line className="pa-soft" x1="128" y1="128" x2="270" y2="128" />
+      </g>
+      <g className="pa-rise" style={delay(360)}>
+        <rect className="pa-fill-bright pa-stroke" x="90" y="188" width="256" height="126" rx="22" />
+        <circle className="pa-fill-primary" cx="124" cy="222" r="10" />
+        <line className="pa-line" x1="148" y1="222" x2="302" y2="222" strokeWidth={6} />
+        <line className="pa-soft" x1="112" y1="252" x2="320" y2="252" />
+        <line className="pa-soft" x1="112" y1="272" x2="294" y2="272" />
+        <line className="pa-soft" x1="112" y1="292" x2="244" y2="292" />
+      </g>
+      <g className="pa-pop" style={delay(620)}>
+        <rect className="pa-fill-ink" x="28" y="202" width="82" height="82" rx="24" />
+        <line className="pa-soft" x1="52" y1="230" x2="84" y2="230" />
+        <line className="pa-soft" x1="52" y1="244" x2="84" y2="244" />
+        <line className="pa-soft" x1="52" y1="258" x2="74" y2="258" />
+      </g>
+      <g className="pa-pop pa-pulse" style={delay(820)}>
+        <circle className="pa-fill-primary" cx="316" cy="340" r="18" />
+        <path className="pa-stroke" d="m308 340 6 6 11-13" />
+      </g>
+    </svg>
+  );
+}
+
+/** Generative search: connected expertise, evidence and service information. */
+export function GeoPageArt() {
+  return (
+    <svg className="pa" viewBox="0 0 400 400" aria-hidden="true" focusable="false">
+      <g className="pa-rise" style={delay(100)}>
+        <path className="pa-soft" d="M112 124 200 88l92 54-22 136-104 44-72-94z" />
+        <path className="pa-soft" d="m112 124 96 84 84-66M208 208l-42 110m42-110 82-66" />
+      </g>
+      <g className="pa-pop" style={delay(280)}>
+        <rect className="pa-fill-bright pa-stroke" x="34" y="70" width="128" height="88" rx="18" />
+        <circle className="pa-fill-primary" cx="60" cy="98" r="9" />
+        <line className="pa-line" x1="80" y1="98" x2="140" y2="98" strokeWidth={5} />
+        <line className="pa-soft" x1="54" y1="124" x2="140" y2="124" />
+        <line className="pa-soft" x1="54" y1="140" x2="118" y2="140" />
+      </g>
+      <g className="pa-pop" style={delay(440)}>
+        <rect className="pa-fill-ink" x="150" y="38" width="104" height="82" rx="22" />
+        <circle className="pa-fill-primary" cx="202" cy="70" r="13" />
+        <path className="pa-soft" d="m196 70 4 4 8-9" />
+        <line className="pa-fill-bright" x1="178" y1="96" x2="226" y2="96" strokeWidth={4} />
+      </g>
+      <g className="pa-pop" style={delay(600)}>
+        <rect className="pa-fill-bright pa-stroke" x="242" y="116" width="126" height="92" rx="18" />
+        <line className="pa-line" x1="264" y1="146" x2="344" y2="146" strokeWidth={5} />
+        <line className="pa-soft" x1="264" y1="166" x2="334" y2="166" />
+        <line className="pa-soft" x1="264" y1="184" x2="320" y2="184" />
+      </g>
+      <g className="pa-pop" style={delay(760)}>
+        <rect className="pa-fill-bright pa-stroke" x="104" y="250" width="124" height="92" rx="18" />
+        <path className="pa-line" d="M128 306h18l12-24 17 17 21-31" />
+        <circle className="pa-fill-primary" cx="195" cy="268" r="6" />
+      </g>
+      <g className="pa-pop pa-pulse" style={delay(920)}>
+        <circle className="pa-fill-primary" cx="292" cy="292" r="34" />
+        <circle className="pa-fill-ink" cx="292" cy="292" r="10" />
+      </g>
+    </svg>
+  );
+}
+
+/** Paid media: a campaign dashboard connecting creative, spend and results. */
+export function PaidAdsPageArt() {
+  return (
+    <svg className="pa" viewBox="0 0 400 400" aria-hidden="true" focusable="false">
+      <g className="pa-rise" style={delay(100)}>
+        <rect className="pa-fill-bright pa-stroke" x="28" y="52" width="344" height="296" rx="24" />
+        <path className="pa-fill-soft" d="M52 52h296a24 24 0 0 1 24 24v24H28V76a24 24 0 0 1 24-24Z" />
+        <circle className="pa-fill-primary" cx="58" cy="76" r="6" />
+        <circle className="pa-fill-ink" cx="78" cy="76" r="6" opacity=".18" />
+        <circle className="pa-fill-ink" cx="98" cy="76" r="6" opacity=".1" />
+      </g>
+      <g className="pa-pop" style={delay(300)}>
+        <rect className="pa-fill-soft" x="52" y="122" width="126" height="92" rx="14" />
+        <rect className="pa-fill-primary" x="66" y="136" width="40" height="30" rx="8" />
+        <line className="pa-line" x1="116" y1="144" x2="162" y2="144" strokeWidth={5} />
+        <line className="pa-soft" x1="116" y1="160" x2="154" y2="160" />
+        <line className="pa-soft" x1="66" y1="184" x2="160" y2="184" />
+      </g>
+      <g className="pa-rise" style={delay(460)}>
+        <rect className="pa-fill-soft" x="198" y="122" width="150" height="92" rx="14" />
+        <line className="pa-soft" x1="216" y1="190" x2="332" y2="190" />
+        <path className="pa-line" d="m218 176 28-18 25 8 26-28 32 10" />
+        <circle className="pa-fill-primary" cx="329" cy="148" r="6" />
+      </g>
+      <g className="pa-rise" style={delay(620)}>
+        <rect className="pa-fill-soft" x="52" y="232" width="296" height="86" rx="14" />
+        <line className="pa-soft" x1="72" y1="256" x2="184" y2="256" strokeWidth={5} />
+        <line className="pa-soft" x1="72" y1="276" x2="148" y2="276" />
+        <line className="pa-line" x1="212" y1="292" x2="212" y2="278" strokeWidth={12} style={{ stroke: "#fbc91b" }} />
+        <line className="pa-line" x1="240" y1="292" x2="240" y2="266" strokeWidth={12} style={{ stroke: "#fbc91b" }} />
+        <line className="pa-line" x1="268" y1="292" x2="268" y2="250" strokeWidth={12} style={{ stroke: "#fbc91b" }} />
+        <line className="pa-line" x1="296" y1="292" x2="296" y2="242" strokeWidth={12} style={{ stroke: "#fbc91b" }} />
+        <line className="pa-soft" x1="204" y1="300" x2="314" y2="300" />
+      </g>
+      <g className="pa-pop pa-pulse" style={delay(860)}>
+        <circle className="pa-fill-ink" cx="330" cy="92" r="20" />
+        <path className="pa-line" d="m321 92 6 6 12-14" style={{ stroke: "#fbc91b" }} />
+      </g>
+    </svg>
+  );
+}

@@ -1,14 +1,65 @@
+import { useEffect, useRef, useState } from "react";
 import { Container } from "@/components/ui/container";
 import { Reveal } from "@/components/reveal";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 
 const stats = [
-  { value: "5+", label: "Years in business" },
-  { value: "50+", label: "Clients served" },
-  { value: "100+", label: "Projects delivered" },
-  { value: "12", label: "Team members" },
+  { value: 5, suffix: "+", label: "Years in business" },
+  { value: 50, suffix: "+", label: "Clients served" },
+  { value: 100, suffix: "+", label: "Projects delivered" },
 ];
+
+function AnimatedStat({ value, suffix }: { value: number; suffix: string }) {
+  const [count, setCount] = useState(() =>
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches ? value : 0,
+  );
+  const elementRef = useRef<HTMLParagraphElement>(null);
+
+  useEffect(() => {
+    const element = elementRef.current;
+    if (!element) return;
+
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      return;
+    }
+
+    let frame = 0;
+    let startedAt: number | undefined;
+    const duration = 1400;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      observer.disconnect();
+
+      const animate = (timestamp: number) => {
+        startedAt ??= timestamp;
+        const progress = Math.min((timestamp - startedAt) / duration, 1);
+        const easedProgress = 1 - (1 - progress) ** 3;
+        setCount(Math.floor(value * easedProgress));
+
+        if (progress < 1) {
+          frame = window.requestAnimationFrame(animate);
+        } else {
+          setCount(value);
+        }
+      };
+
+      frame = window.requestAnimationFrame(animate);
+    }, { threshold: 0.6 });
+
+    observer.observe(element);
+    return () => {
+      observer.disconnect();
+      window.cancelAnimationFrame(frame);
+    };
+  }, [value]);
+
+  return (
+    <p ref={elementRef} aria-label={`${value}${suffix}`} className="text-headline-lg font-display font-semibold text-ink">
+      {count}{suffix}
+    </p>
+  );
+}
 
 const values = [
   {
@@ -32,7 +83,7 @@ const values = [
 export function AboutPage() {
   return (
     <div className="about-page min-h-screen bg-background text-on-surface">
-      <SiteHeader ctaHref="/about.html" />
+      <SiteHeader ctaHref="/start-project.html" />
       <main>
         {/* Hero */}
         <section className="about-hero relative isolate overflow-hidden py-28 md:py-44 bg-white">
@@ -76,13 +127,13 @@ export function AboutPage() {
         </section>
 
         {/* Stats */}
-        <section className="gallery-stats py-20 border-y border-border bg-white">
+        <section className="gallery-stats border-y border-border bg-white py-14 md:py-16">
           <Container>
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
+            <div className="grid grid-cols-1 gap-8 sm:grid-cols-3">
               {stats.map((stat) => (
                 <Reveal key={stat.label} className="gallery-item-wrap">
                   <div className="text-center">
-                    <p className="text-headline-lg font-display font-semibold text-ink">{stat.value}</p>
+                    <AnimatedStat value={stat.value} suffix={stat.suffix} />
                     <p className="mt-2 text-sm text-muted">{stat.label}</p>
                   </div>
                 </Reveal>
@@ -92,7 +143,7 @@ export function AboutPage() {
         </section>
 
         {/* Story */}
-        <section className="gallery-grid-section py-20 md:py-32 bg-white">
+        <section className="about-story-section gallery-grid-section bg-white pt-16 pb-0 md:pt-24">
           <Container>
             <div className="grid lg:grid-cols-2 gap-12 items-center">
               <Reveal className="gallery-item-wrap">
@@ -125,7 +176,7 @@ export function AboutPage() {
         </section>
 
         {/* Values */}
-        <section className="gallery-grid-section py-20 md:py-32 bg-white">
+        <section className="about-values-section gallery-grid-section bg-white pt-12 pb-16 md:pt-16 md:pb-24">
           <Container>
             <div className="text-center mb-12">
               <h2 className="text-headline-lg font-display font-semibold leading-[1.02] tracking-tight text-ink">

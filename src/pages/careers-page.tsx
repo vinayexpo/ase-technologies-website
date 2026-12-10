@@ -163,7 +163,7 @@ export function CareersPage() {
 
   return (
     <div className="min-h-screen bg-background">
-      <SiteHeader ctaHref="#open-positions" />
+      <SiteHeader ctaHref="/start-project.html" />
       <main>
         <section className="pb-14 pt-20 sm:pb-20 sm:pt-24 lg:pt-28">
           <Container>

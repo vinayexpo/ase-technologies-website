@@ -25,6 +25,15 @@ export default defineConfig(({ command }) => ({
         "social-media-marketing": fileURLToPath(
           new URL("./social-media-marketing.html", import.meta.url),
         ),
+        "answer-engine-optimization": fileURLToPath(
+          new URL("./answer-engine-optimization.html", import.meta.url),
+        ),
+        "generative-engine-optimization": fileURLToPath(
+          new URL("./generative-engine-optimization.html", import.meta.url),
+        ),
+        "paid-advertising": fileURLToPath(
+          new URL("./paid-advertising.html", import.meta.url),
+        ),
         "website-designing": fileURLToPath(
           new URL("./website-designing.html", import.meta.url),
         ),
@@ -39,9 +48,6 @@ export default defineConfig(({ command }) => ({
         ),
         "ase-academy": fileURLToPath(
           new URL("./ase-academy.html", import.meta.url),
-        ),
-        "gallery": fileURLToPath(
-          new URL("./gallery.html", import.meta.url),
         ),
         "portfolio": fileURLToPath(
           new URL("./portfolio.html", import.meta.url),
@@ -60,6 +66,9 @@ export default defineConfig(({ command }) => ({
         ),
         "all-services": fileURLToPath(
           new URL("./all-services.html", import.meta.url),
+        ),
+        "service-detail": fileURLToPath(
+          new URL("./service-detail.html", import.meta.url),
         ),
       },
     },

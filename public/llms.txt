@@ -9,6 +9,9 @@ The company serves businesses in Visakhapatnam, Hyderabad, Bengaluru and Vijayaw
 - [Digital Marketing](https://asetechnologies.in/digital-marketing.html): Integrated digital marketing, search, paid media, social and answer-engine strategies.
 - [Search Engine Optimization](https://asetechnologies.in/search-engine-optimization.html): Technical SEO, local SEO, content optimization and organic visibility.
 - [Social Media Marketing](https://asetechnologies.in/social-media-marketing.html): Social content, community management and paid social campaigns.
+- [Answer Engine Optimization](https://asetechnologies.in/answer-engine-optimization.html): Clear, useful answers organized around customer questions.
+- [Generative Engine Optimization](https://asetechnologies.in/generative-engine-optimization.html): Connected expertise and content for generative search discovery.
+- [Paid Advertising](https://asetechnologies.in/paid-advertising.html): Google Ads and Meta Ads campaign planning, tracking and reporting.
 - [Content Marketing](https://asetechnologies.in/content-marketing.html): Editorial strategy, writing and content distribution.
 - [Website Designing](https://asetechnologies.in/website-designing.html): Responsive, accessible business websites and web applications.
 - [Graphic Designing](https://asetechnologies.in/graphic-designing.html): Brand identity and visual campaign assets.
@@ -21,7 +24,6 @@ The company serves businesses in Visakhapatnam, Hyderabad, Bengaluru and Vijayaw
 - [All Services](https://asetechnologies.in/all-services.html)
 - [Portfolio](https://asetechnologies.in/portfolio.html)
 - [ASE Digital Academy](https://asetechnologies.in/ase-academy.html)
-- [Gallery](https://asetechnologies.in/gallery.html)
 - [Contact](https://asetechnologies.in/contact.html)
 - [Start a Project](https://asetechnologies.in/start-project.html)
 - [Privacy Policy](https://asetechnologies.in/privacypolicy.html)
