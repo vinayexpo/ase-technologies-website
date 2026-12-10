@@ -272,16 +272,10 @@ export function SiteHeader({ ctaHref = "/start-project.html" }: { ctaHref?: stri
                     className={cn(
                       "inline-flex h-11 w-auto items-center justify-center whitespace-nowrap rounded-full px-2 py-2 text-[16px] font-normal leading-6 text-on-surface transition-[background-color,color,box-shadow,transform] duration-200 hover:bg-on-surface/5",
                       link.href === "/ase-academy.html" &&
-                        "academy-nav-link group bg-primary-container px-4 font-semibold text-on-primary-container shadow-sm hover:bg-primary hover:text-on-primary",
+                        "academy-nav-link bg-primary-container px-4 font-semibold text-on-primary-container shadow-sm hover:bg-primary hover:text-on-primary",
                     )}
                   >
                     {link.label}
-                    {link.href === "/ase-academy.html" ? (
-                      <NavArrowRightIcon
-                        className="size-4 transition-transform duration-200 group-hover:translate-x-0.5"
-                        aria-hidden="true"
-                      />
-                    ) : null}
                   </a>
                 );
               }
@@ -450,16 +444,10 @@ export function SiteHeader({ ctaHref = "/start-project.html" }: { ctaHref?: stri
                     link.child &&
                       "py-2 pl-7 text-body-md text-on-surface-variant",
                     link.href === "/ase-academy.html" &&
-                      "academy-nav-link group my-1 w-fit rounded-full bg-primary-container px-5 py-3 font-semibold text-on-primary-container hover:bg-primary hover:text-on-primary",
+                      "academy-nav-link my-1 w-fit rounded-full bg-primary-container px-5 py-3 font-semibold text-on-primary-container hover:bg-primary hover:text-on-primary",
                   )}
                 >
                   {link.label}
-                  {link.href === "/ase-academy.html" ? (
-                    <NavArrowRightIcon
-                      className="size-4 transition-transform duration-200 group-hover:translate-x-0.5"
-                      aria-hidden="true"
-                    />
-                  ) : null}
                 </a>
               ),
             )}
