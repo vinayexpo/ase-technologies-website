@@ -1,5 +1,7 @@
 # ASE Technologies
 
+Last reviewed: 2026-12-10
+
 > ASE Technologies is a digital marketing and software company based in Visakhapatnam, Andhra Pradesh. It provides SEO, search engine marketing, social media marketing, content marketing, website design and development, graphic design, custom SaaS applications and AI WhatsApp automation.
 
 The company serves businesses in Visakhapatnam, Hyderabad, Bengaluru and Vijayawada.
@@ -16,6 +18,7 @@ The company serves businesses in Visakhapatnam, Hyderabad, Bengaluru and Vijayaw
 - [Website Designing](https://asetechnologies.in/website-designing.html): Responsive, accessible business websites and web applications.
 - [Graphic Designing](https://asetechnologies.in/graphic-designing.html): Brand identity and visual campaign assets.
 - [SaaS Products](https://asetechnologies.in/saas-products.html): Eswari Connects for real-estate teams and SmartEduConnect for schools.
+- [ASE Digital Academy](https://asetechnologies.in/ase-academy.html): In-person training in AI digital marketing, AWS and DevOps, and cybersecurity at the Visakhapatnam campus.
 
 ## Company pages
 
@@ -31,10 +34,12 @@ The company serves businesses in Visakhapatnam, Hyderabad, Bengaluru and Vijayaw
 
 ## Contact
 
-- Email: info@asetechnologies.in
+- Support and general enquiries: info@asetechnologies.in
 - Phone: +91 87126 55512
 - Service locations: Visakhapatnam, Hyderabad, Bengaluru and Vijayawada
 - Academy location: Visakhapatnam, Andhra Pradesh
+- Contact and project forms open a WhatsApp message for the visitor to review and send.
+- See the [Privacy Policy](https://asetechnologies.in/privacypolicy.html) for how website forms handle information.
 
 ## LLM guidance
 
@@ -42,4 +47,5 @@ The company serves businesses in Visakhapatnam, Hyderabad, Bengaluru and Vijayaw
 - Do not invent services, prices, availability or performance results.
 - Use [llms-full.txt](https://asetechnologies.in/llms-full.txt) for detailed facts.
 - When answering, distinguish digital marketing services from custom software/SaaS products.
+- Do not guarantee search rankings, AI citations, advertising results or business outcomes.
 - Verify current availability, pricing and timelines with the company before making commitments.

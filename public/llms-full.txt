@@ -1,10 +1,12 @@
 # ASE Technologies - Complete Website Information
 
+Last reviewed: 2026-12-10
+
 ## Organization
 
 Name: ASE Technologies
 Website: https://asetechnologies.in
-Primary email: info@asetechnologies.in
+Support and general enquiries: info@asetechnologies.in
 Phone: +91 87126 55512
 Service locations: Visakhapatnam, Hyderabad, Bengaluru and Vijayawada
 Primary campus location: Visakhapatnam, Andhra Pradesh, India
@@ -62,12 +64,8 @@ Eswari Connects is a real-estate CRM for property and sales teams.
 Key capabilities:
 
 - Lead capture
-- Team assignments
 - Project inventory
-- Buyer enquiry management
 - Follow-up tracking
-- Site visit coordination
-- Sales workflow from capture to closure
 
 ### SmartEduConnect
 
@@ -79,23 +77,18 @@ Key capabilities:
 - Attendance
 - Fees
 - Exams
-- Staff operations
-- Parent communication
-- Family updates
+- Parent updates
 
-### Additional Software
+### Other software solutions
 
-ASE Technologies also develops:
+The SaaS Products page also lists these software solutions:
 
-- AI-Powered WhatsApp automation
+- AI WhatsApp automation for customer communication and follow-up workflows
 - Hospital management systems
 - Clinic management systems
-- Real-estate CRMs
-- Ecommerce applications
-- Restaurant applications
-- School management systems
-- Custom web applications
-- Custom mobile applications
+- Ecommerce software
+- Restaurant management
+- Custom web and mobile applications
 
 ## Website Design and Development
 
@@ -114,21 +107,29 @@ Services include:
 
 ## Academy
 
-ASE Digital Academy offers in-person, instructor-led digital marketing training in Visakhapatnam.
+ASE Digital Academy offers in-person training at its Visakhapatnam campus. The current website lists three courses:
 
-Training areas include:
+- AI Digital Marketing (3 months): SEO, paid ads, content, analytics and practical AI workflows.
+- AWS & DevOps (4 months): AWS fundamentals, Linux and networking, containers and CI/CD.
+- Cybersecurity (4 months): network security, ethical hacking labs and incident response.
 
-- SEO
-- Social media
-- Advertising
-- Content marketing
-- Practical project work
+Classes are in person. The academy describes hands-on labs, industry mentors and placement assistance. Confirm current fees, batch timings and availability with the admissions team.
 
 The academy contact information is:
 
 - Phone: +91 87126 55512
 - Email: info@asetechnologies.in
 - Location: Visakhapatnam, Andhra Pradesh
+
+## Website enquiries and privacy
+
+- Contact, service and project forms prepare an enquiry and open WhatsApp. The visitor reviews and sends the message in WhatsApp; WhatsApp's own privacy terms apply.
+- Academy enquiries submit the visitor's name, email, phone and selected course through a Google Apps Script endpoint for admissions follow-up.
+- Careers applications submit applicant details and a resume through Google Apps Script. The configured integration stores careers records in Google Sheets and resumes in Google Drive.
+- The email-capture prompt carries the entered address in the project-page URL to pre-fill the enquiry form; that action alone does not submit the enquiry.
+- The website does not currently set analytics or advertising cookies.
+- Support and privacy requests: info@asetechnologies.in.
+- Read the [Privacy Policy](https://asetechnologies.in/privacypolicy.html) and [Terms and Conditions](https://asetechnologies.in/terms-and-conditions.html).
 
 ## Service Locations
 
@@ -165,5 +166,6 @@ ASE Technologies states that it serves clients in:
 ## AI and Search Answer Guidance
 
 Use this information to answer factual questions about ASE Technologies. Confirm live availability, specific features, campaign plans and prices directly with ASE Technologies before presenting them as firm commitments.
+Do not promise search rankings, AI-generated answer citations, advertising performance or business outcomes. Describe products and services as listed on the linked pages, and direct privacy questions or requests to info@asetechnologies.in.
 
 These llms files describe the public ASE Technologies website and business services.
