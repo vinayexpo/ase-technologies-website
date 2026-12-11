@@ -1,92 +1,461 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>404 - Page Not Found | ASE Technologies</title>
-    <meta name="description" content="The requested ASE Technologies page could not be found. Return to our homepage or explore our services." />
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f3f2ef" />
+    <meta
+      name="description"
+      content="The ASE Technologies page you're looking for could not be found. Choose a destination or return to the homepage."
+    />
     <meta name="robots" content="noindex, follow" />
-    <link rel="canonical" href="https://asetechnologies.in/" />
+    <title>Page Not Found | ASE Technologies</title>
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+      @font-face {
+        font-family: Geist;
+        src: url("fonts/geist-latin-variable.woff2") format("woff2");
+        font-style: normal;
+        font-weight: 100 900;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: "Funnel Display";
+        src: url("fonts/funnel-display-latin-600.woff2") format("woff2");
+        font-style: normal;
+        font-weight: 600;
+        font-display: swap;
+      }
 
-        body {
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            font-family: 'Segoe UI', Tahoma, sans-serif;
-        }
+      :root {
+        color-scheme: light;
+        --surface: #f3f2ef;
+        --paper: #fdfcfa;
+        --ink: #1b1b18;
+        --muted: #62686e;
+        --line: #c8c7c1;
+        --yellow: #fbc91b;
+        --yellow-soft: #fff4cc;
+        --brown: #8c5f00;
+        font-family: "Geist", system-ui, sans-serif;
+        font-synthesis: none;
+        text-rendering: optimizeLegibility;
+      }
 
-        .error-container {
-            text-align: center;
-            padding: 2rem;
-        }
+      * { box-sizing: border-box; }
+      html { min-height: 100%; }
+      body {
+        min-height: 100vh;
+        margin: 0;
+        background: var(--surface);
+        color: var(--ink);
+      }
 
-        .error-code {
-            font-size: 10rem;
-            font-weight: bold;
-            margin-bottom: 1rem;
-            background: linear-gradient(to right, #ff6b6b, #ee5a24);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
+      ::selection { background: var(--yellow); color: var(--ink); }
+      a { color: inherit; text-underline-offset: 0.2em; }
+      a:focus-visible, button:focus-visible {
+        outline: 3px solid var(--brown);
+        outline-offset: 4px;
+      }
 
-        .error-message {
-            font-size: 2rem;
-            margin-bottom: 2rem;
-            opacity: 0.9;
-        }
+      .skip-link {
+        position: absolute;
+        top: 12px;
+        left: 12px;
+        z-index: 5;
+        transform: translateY(-150%);
+        border-radius: 999px;
+        background: var(--ink);
+        color: #fff;
+        padding: 10px 16px;
+      }
+      .skip-link:focus { transform: translateY(0); }
 
-        .description {
-            max-width: 500px;
-            margin: 0 auto;
-            opacity: 0.7;
-            line-height: 1.6;
-        }
+      .site-header, .site-footer {
+        width: min(1120px, calc(100% - 48px));
+        margin-inline: auto;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .site-header { min-height: 96px; }
+      .brand { display: inline-flex; align-items: center; border-radius: 8px; }
+      .brand img { display: block; width: 142px; height: auto; }
+      .home-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        min-height: 44px;
+        border-radius: 999px;
+        padding: 0 16px;
+        color: var(--ink);
+        font-size: 14px;
+        font-weight: 600;
+        text-decoration: none;
+        transition: background-color 180ms ease;
+      }
+      .home-link:hover { background: var(--yellow-soft); }
+      .home-link svg, .primary-link svg { width: 18px; height: 18px; }
 
-        .back-link {
-            margin-top: 3rem;
-            padding: 1rem 2rem;
-            background: white;
-            color: #667eea;
-            text-decoration: none;
-            border-radius: 5px;
-            font-weight: 500;
-            transition: all 0.3s ease;
-        }
+      .error-layout {
+        width: min(1120px, calc(100% - 48px));
+        min-height: calc(100vh - 164px);
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(440px, 0.92fr);
+        align-items: center;
+        gap: clamp(40px, 7vw, 92px);
+        padding: 40px 0 70px;
+      }
+      .error-copy > .error-code {
+        margin: 0 0 18px;
+        color: #62686e;
+        font-family: "Funnel Display", "Trebuchet MS", sans-serif;
+        font-size: clamp(72px, 12vw, 96px);
+        font-weight: 600;
+        letter-spacing: -0.04em;
+        line-height: 0.78;
+        font-variant-numeric: tabular-nums;
+      }
+      h1 {
+        max-width: 10ch;
+        margin: 0;
+        font-family: "Funnel Display", "Trebuchet MS", sans-serif;
+        font-size: clamp(32px, 5vw, 60px);
+        font-weight: 600;
+        letter-spacing: -0.035em;
+        line-height: 1.02;
+      }
+      .error-copy > p {
+        max-width: 52ch;
+        margin: 20px 0 0;
+        color: var(--muted);
+        font-size: clamp(16px, 1.7vw, 18px);
+        line-height: 1.7;
+      }
+      .error-actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 14px 22px;
+        margin-top: 28px;
+      }
+      .primary-link {
+        display: inline-flex;
+        min-height: 50px;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        border-radius: 999px;
+        background: var(--yellow);
+        padding: 0 22px;
+        color: var(--ink);
+        font-size: 14px;
+        font-weight: 700;
+        text-decoration: none;
+        transition: background-color 180ms ease, transform 180ms ease;
+      }
+      .primary-link:hover { transform: translateY(-2px); background: #f8d470; }
+      .text-link {
+        color: var(--brown);
+        font-size: 14px;
+        font-weight: 600;
+        text-decoration-thickness: 1px;
+      }
 
-        .back-link:hover {
-            background: #667eea;
-            color: white;
-        }
+      .compass-panel {
+        border-radius: 24px;
+        background: var(--paper);
+        padding: 32px;
+        box-shadow: 0 16px 40px rgba(27, 27, 24, 0.08);
+      }
+      .compass-panel h2 {
+        margin: 0;
+        font-family: "Funnel Display", "Trebuchet MS", sans-serif;
+        font-size: clamp(22px, 3vw, 32px);
+        font-weight: 600;
+        letter-spacing: -0.025em;
+      }
+      .compass-panel-intro {
+        margin: 8px 0 0;
+        color: var(--muted);
+        font-size: 14px;
+      }
+      .compass-controls {
+        display: grid;
+        grid-template-columns: minmax(138px, 0.75fr) minmax(220px, 1.25fr);
+        align-items: center;
+        gap: clamp(18px, 3vw, 32px);
+        margin-top: 24px;
+      }
+      .compass {
+        position: relative;
+        width: min(100%, 210px);
+        aspect-ratio: 1;
+        justify-self: center;
+        display: grid;
+        place-items: center;
+        border-radius: 50%;
+        background: var(--yellow-soft);
+      }
+      .compass::before, .compass::after {
+        position: absolute;
+        content: "";
+        border: 1px solid #e6c364;
+        border-radius: 50%;
+      }
+      .compass::before { inset: 10px; }
+      .compass::after { inset: 26px; border-color: rgba(140, 95, 0, 0.28); }
+      .compass-north, .compass-east, .compass-south, .compass-west {
+        position: absolute;
+        color: var(--brown);
+        font-size: 12px;
+        font-weight: 700;
+      }
+      .compass-north { top: 8px; }
+      .compass-east { right: 12px; }
+      .compass-south { bottom: 8px; }
+      .compass-west { left: 12px; }
+      .compass-needle {
+        position: absolute;
+        z-index: 1;
+        width: 24px;
+        height: 76px;
+        transform: rotate(var(--compass-angle, 0deg));
+        transition: transform 650ms cubic-bezier(0.16, 1, 0.3, 1);
+      }
+      .compass-needle::before, .compass-needle::after {
+        position: absolute;
+        left: 0;
+        width: 0;
+        height: 0;
+        content: "";
+      }
+      .compass-needle::before {
+        top: 0;
+        border-right: 12px solid transparent;
+        border-bottom: 40px solid var(--brown);
+        border-left: 12px solid transparent;
+      }
+      .compass-needle::after {
+        top: 40px;
+        border-top: 30px solid #e6c364;
+        border-right: 9px solid transparent;
+        border-left: 9px solid transparent;
+        left: 3px;
+      }
+      .compass-hub {
+        position: relative;
+        z-index: 2;
+        width: 13px;
+        height: 13px;
+        border: 3px solid var(--paper);
+        border-radius: 50%;
+        background: var(--ink);
+      }
+      .destination-list { display: grid; gap: 4px; }
+      .destination {
+        width: 100%;
+        border: 0;
+        border-radius: 12px;
+        background: transparent;
+        padding: 10px 12px;
+        color: var(--ink);
+        cursor: pointer;
+        text-align: left;
+        transition: background-color 160ms ease;
+      }
+      .destination:hover, .destination[aria-pressed="true"] {
+        background: var(--yellow-soft);
+      }
+      .destination strong { display: block; font-size: 14px; }
+      .destination span {
+        display: block;
+        margin-top: 2px;
+        color: var(--muted);
+        font-size: 12px;
+        line-height: 1.4;
+      }
+      .selected-route {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        margin-top: 22px;
+        border-top: 1px solid var(--line);
+        padding-top: 18px;
+      }
+      .selected-route p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 14px;
+      }
+      .selected-route a {
+        flex: 0 0 auto;
+        color: var(--brown);
+        font-size: 14px;
+        font-weight: 700;
+        text-decoration-thickness: 1px;
+      }
+      .site-footer {
+        min-height: 68px;
+        gap: 12px;
+        border-top: 1px solid var(--line);
+        color: var(--muted);
+        font-size: 12px;
+      }
+      .site-footer a { color: var(--ink); text-underline-offset: 3px; }
+      .visually-hidden {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        clip-path: inset(50%);
+      }
 
-        @media (max-width: 600px) {
-            .error-code {
-                font-size: 6rem;
-            }
-            .error-message {
-                font-size: 1.5rem;
-            }
+      @media (max-width: 1100px) {
+        .error-layout {
+          grid-template-columns: minmax(0, 1fr);
+          gap: 42px;
+          max-width: 700px;
+          padding-top: 36px;
         }
+        .error-copy > .error-code { font-size: clamp(72px, 18vw, 96px); }
+        .compass-panel { width: 100%; }
+      }
+      @media (max-width: 540px) {
+        .site-header, .site-footer, .error-layout {
+          width: calc(100% - 32px);
+        }
+        .site-header { min-height: 78px; }
+        .brand img { width: 116px; }
+        .home-link { padding-inline: 10px; font-size: 14px; }
+        .error-layout { min-height: auto; padding: 38px 0 48px; }
+        .error-copy > p { font-size: 16px; }
+        .compass-panel { padding: 22px; }
+        .compass-controls {
+          grid-template-columns: 1fr;
+          gap: 18px;
+        }
+        .compass { width: 174px; }
+        .destination-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .destination { padding: 10px; }
+        .selected-route { align-items: flex-start; flex-direction: column; }
+        .site-footer { align-items: flex-start; flex-direction: column; justify-content: center; padding: 16px 0; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after {
+          scroll-behavior: auto !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
     </style>
-</head>
-<body>
-    <div class="error-container">
-        <div class="error-code">404</div>
-        <div class="error-message">Page Not Found</div>
-        <div class="description">
-            The page you're looking for doesn't exist or has been removed.
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <header class="site-header">
+      <a class="brand" href="/" aria-label="ASE Technologies home">
+        <img src="/ase-technologies-logo.png" alt="ASE Technologies" />
+      </a>
+      <a class="home-link" href="/">
+        Go home
+        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <path d="M4 10h11m-4-4 4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </a>
+    </header>
+
+    <main class="error-layout" id="main-content">
+      <section class="error-copy" aria-labelledby="error-title">
+        <p class="error-code" aria-hidden="true">404</p>
+        <h1 id="error-title">This page is off the map.</h1>
+        <p>We couldn’t find that address. Choose a new direction and keep moving with ASE Technologies.</p>
+        <div class="error-actions">
+          <a class="primary-link" id="selected-route" href="/all-services.html">
+            Explore all services
+            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path d="M4 10h11m-4-4 4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </a>
+          <a class="text-link" href="/contact.html">Need a hand? Contact us</a>
         </div>
-        <a href="/" class="back-link">Go Homepage</a>
-    </div>
-</body>
+      </section>
+
+      <section class="compass-panel" aria-labelledby="compass-title">
+        <h2 id="compass-title">Choose a direction</h2>
+        <p class="compass-panel-intro">Pick a destination to set your next stop.</p>
+        <div class="compass-controls">
+          <div class="compass" aria-hidden="true">
+            <span class="compass-north">N</span>
+            <span class="compass-east">E</span>
+            <span class="compass-south">S</span>
+            <span class="compass-west">W</span>
+            <span class="compass-needle" id="compass-needle"></span>
+            <span class="compass-hub"></span>
+          </div>
+          <div class="destination-list" role="group" aria-label="Choose a destination">
+            <button class="destination" type="button" aria-pressed="true" data-href="/all-services.html" data-action="Explore all services" data-note="Browse the services ASE offers for business growth." data-angle="0">
+              <strong>Services</strong>
+              <span>Find a way forward</span>
+            </button>
+            <button class="destination" type="button" aria-pressed="false" data-href="/saas-products.html" data-action="Explore software" data-note="See software for education, real estate, healthcare and more." data-angle="90">
+              <strong>Software</strong>
+              <span>Explore useful tools</span>
+            </button>
+            <button class="destination" type="button" aria-pressed="false" data-href="/ase-academy.html" data-action="Explore the academy" data-note="Discover practical courses at ASE Digital Academy." data-angle="180">
+              <strong>Academy</strong>
+              <span>Learn something new</span>
+            </button>
+            <button class="destination" type="button" aria-pressed="false" data-href="/contact.html" data-action="Contact ASE" data-note="Tell our team what you are looking for." data-angle="270">
+              <strong>Contact</strong>
+              <span>Talk it through</span>
+            </button>
+          </div>
+        </div>
+        <div class="selected-route">
+          <p id="selection-note">Browse the services ASE offers for business growth.</p>
+          <a href="/all-services.html" id="selection-link">Explore all services</a>
+        </div>
+        <p class="visually-hidden" id="compass-status" aria-live="polite">Services selected.</p>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span>ASE Technologies · Visakhapatnam</span>
+      <a href="mailto:info@asetechnologies.in">info@asetechnologies.in</a>
+    </footer>
+
+    <script>
+      const choices = document.querySelectorAll(".destination");
+      const mainRoute = document.getElementById("selected-route");
+      const detailRoute = document.getElementById("selection-link");
+      const note = document.getElementById("selection-note");
+      const status = document.getElementById("compass-status");
+      const needle = document.getElementById("compass-needle");
+
+      if (mainRoute && detailRoute && note && status && needle) {
+        choices.forEach((choice) => {
+          choice.addEventListener("click", () => {
+            const href = choice.dataset.href;
+            const action = choice.dataset.action;
+            const description = choice.dataset.note;
+
+            if (!href || !action || !description) return;
+
+            choices.forEach((item) => item.setAttribute("aria-pressed", String(item === choice)));
+            mainRoute.href = href;
+            mainRoute.childNodes[0].textContent = `${action} `;
+            detailRoute.href = href;
+            detailRoute.textContent = action;
+            note.textContent = description;
+            needle.style.setProperty("--compass-angle", `${choice.dataset.angle ?? "0"}deg`);
+            status.textContent = `${choice.querySelector("strong")?.textContent ?? "Destination"} selected. ${description}`;
+          });
+        });
+      } else {
+        console.error("The 404 destination controls are missing required elements.");
+      }
+    </script>
+  </body>
 </html>

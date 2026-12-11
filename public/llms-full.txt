@@ -59,9 +59,7 @@ Content marketing includes editorial planning, useful long-form writing, search-
 
 ### Eswari Connects
 
-Eswari Connects is a real-estate CRM for property and sales teams.
-
-Key capabilities:
+Eswari Connects is a real-estate CRM for property and sales teams. It brings property enquiries, team assignments, projects and follow-ups together.
 
 - Lead capture
 - Project inventory
@@ -69,26 +67,39 @@ Key capabilities:
 
 ### SmartEduConnect
 
-SmartEduConnect is an education ERP for schools and education teams.
+SmartEduConnect is an education ERP for schools and education teams. It connects administrators, staff and families around everyday school operations.
 
-Key capabilities:
-
-- Admissions
-- Attendance
-- Fees
-- Exams
+- Admissions and attendance
+- Fees and exams
 - Parent updates
 
-### Other software solutions
+### AI WhatsApp Automation
 
-The SaaS Products page also lists these software solutions:
+Permission-aware messaging and response workflows that connect customer questions with timely next steps.
 
-- AI WhatsApp automation for customer communication and follow-up workflows
-- Hospital management systems
-- Clinic management systems
-- Ecommerce software
-- Restaurant management
-- Custom web and mobile applications
+- Helpful replies
+- Smart follow-ups
+- Booking workflows
+
+### Hospital Management
+
+Software for coordinating patient records, appointments, ward workflows and billing.
+
+### Clinic Management
+
+Tools for clinic scheduling, patient details and follow-ups.
+
+### Ecommerce
+
+Online shopping software connecting product discovery, storefront, checkout and orders.
+
+### Restaurant Management
+
+Software for coordinating menus, table service and kitchen orders.
+
+### Custom Web and Mobile
+
+Custom digital products, portals and mobile experiences shaped around a business's processes.
 
 ## Website Design and Development
 
@@ -113,7 +124,7 @@ ASE Digital Academy offers in-person training at its Visakhapatnam campus. The c
 - AWS & DevOps (4 months): AWS fundamentals, Linux and networking, containers and CI/CD.
 - Cybersecurity (4 months): network security, ethical hacking labs and incident response.
 
-Classes are in person. The academy describes hands-on labs, industry mentors and placement assistance. Confirm current fees, batch timings and availability with the admissions team.
+The academy describes in-person classes, hands-on labs, industry mentors and placement assistance. Confirm current fees, batch timings and availability with the admissions team.
 
 The academy contact information is:
 

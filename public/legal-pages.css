@@ -1,0 +1,364 @@
+@font-face {
+  font-family: Geist;
+  src: url("fonts/geist-latin-variable.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Funnel Display";
+  src: url("fonts/funnel-display-latin-600.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light;
+  --legal-bg: #f3f2ef;
+  --legal-surface: #fdfcfa;
+  --legal-ink: #1b1b18;
+  --legal-muted: #62686e;
+  --legal-line: #c8c7c1;
+  --legal-yellow: #fbc91b;
+  --legal-yellow-soft: #fff4cc;
+  --legal-brown: #8c5f00;
+  font-family: "Geist", system-ui, sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 24px;
+}
+
+body.legal-page {
+  min-height: 100vh;
+  margin: 0;
+  background: var(--legal-bg);
+  color: var(--legal-ink);
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+.legal-page ::selection {
+  background: var(--legal-yellow);
+  color: var(--legal-ink);
+}
+
+.legal-page a {
+  color: var(--legal-brown);
+  text-decoration-color: #8c4a00;
+  text-underline-offset: 0.2em;
+}
+
+.legal-page a:hover {
+  text-decoration-thickness: 2px;
+}
+
+.legal-page a:focus-visible,
+.legal-page summary:focus-visible {
+  outline: 3px solid var(--legal-yellow);
+  outline-offset: 4px;
+}
+
+.legal-page .skip-link {
+  color: #fff;
+}
+
+.skip-link {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 5;
+  transform: translateY(-160%);
+  border-radius: 999px;
+  background: var(--legal-ink);
+  color: #fff;
+  padding: 10px 16px;
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+.legal-shell {
+  width: min(1120px, calc(100% - 48px));
+  margin: 0 auto;
+}
+
+.legal-header,
+.legal-header nav,
+.legal-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.legal-header {
+  min-height: 92px;
+  gap: 24px;
+}
+
+.legal-brand {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 8px;
+}
+
+.legal-brand img {
+  display: block;
+  width: 142px;
+  height: auto;
+}
+
+.legal-header nav {
+  gap: clamp(16px, 3vw, 32px);
+}
+
+.legal-header nav a,
+.legal-footer a {
+  color: var(--legal-ink);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.legal-intro {
+  max-width: 760px;
+  padding: 54px 0 36px;
+}
+
+.legal-intro h1 {
+  margin: 0;
+  font-family: "Funnel Display", "Trebuchet MS", sans-serif;
+  font-size: clamp(32px, 5vw, 60px);
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 1.02;
+}
+
+.legal-intro p {
+  max-width: 66ch;
+  margin: 20px 0 0;
+  color: var(--legal-muted);
+  font-size: clamp(16px, 2vw, 18px);
+}
+
+.legal-layout {
+  display: grid;
+  grid-template-columns: minmax(190px, 0.68fr) minmax(0, 1.8fr);
+  align-items: start;
+  gap: 28px;
+  padding-bottom: 72px;
+}
+
+.legal-toc {
+  position: sticky;
+  top: 24px;
+  border-radius: 16px;
+  background: var(--legal-yellow-soft);
+  padding: 20px;
+}
+
+.legal-toc summary {
+  color: var(--legal-ink);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.legal-toc {
+  accent-color: var(--legal-brown);
+}
+
+.legal-toc nav {
+  display: grid;
+  gap: 5px;
+  margin-top: 12px;
+}
+
+.legal-toc nav a {
+  border-radius: 8px;
+  padding: 7px 8px;
+  color: #8c4a00;
+  font-size: 14px;
+  line-height: 1.45;
+  text-decoration: none;
+}
+
+.legal-toc nav a:hover {
+  background: rgba(251, 201, 27, 0.3);
+}
+
+.legal-document {
+  min-width: 0;
+  border-radius: 16px;
+  background: var(--legal-surface);
+  padding: clamp(24px, 5vw, 52px);
+  box-shadow: 0 16px 40px rgba(27, 27, 24, 0.08);
+}
+
+.legal-updated {
+  display: inline-block;
+  margin: 0 0 28px;
+  border-radius: 999px;
+  background: var(--legal-yellow-soft);
+  padding: 8px 12px;
+  color: #8c4a00;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.legal-document section + section {
+  margin-top: 32px;
+}
+
+.legal-document h2 {
+  margin: 0 0 10px;
+  font-family: "Funnel Display", "Trebuchet MS", sans-serif;
+  font-size: clamp(22px, 3vw, 32px);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  scroll-margin-top: 24px;
+}
+
+.legal-document p,
+.legal-document li {
+  max-width: 70ch;
+  color: var(--legal-ink);
+}
+
+.legal-document p {
+  margin: 0;
+}
+
+.legal-document ul {
+  display: grid;
+  gap: 12px;
+  margin: 14px 0 0;
+  padding-left: 22px;
+}
+
+.legal-document li::marker {
+  color: var(--legal-brown);
+}
+
+.legal-document strong {
+  color: var(--legal-ink);
+}
+
+.legal-doc-footer {
+  display: grid;
+  gap: 5px;
+  margin-top: 42px;
+  border-top: 1px solid var(--legal-line);
+  padding-top: 24px;
+}
+
+.legal-footer {
+  flex-wrap: wrap;
+  gap: 14px 24px;
+  border-top: 1px solid var(--legal-line);
+  padding: 24px 0 36px;
+  color: var(--legal-muted);
+  font-size: 12px;
+}
+
+.legal-footer p {
+  margin: 0;
+}
+
+.legal-footer nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+
+@media (min-width: 761px) {
+  .legal-toc summary {
+    display: none;
+  }
+
+  .legal-toc nav {
+    margin-top: 0;
+  }
+}
+
+@media (max-width: 760px) {
+  .legal-shell {
+    width: min(100% - 32px, 640px);
+  }
+
+  .legal-header {
+    min-height: 76px;
+  }
+
+  .legal-brand img {
+    width: 122px;
+  }
+
+  .legal-header nav {
+    gap: 14px;
+  }
+
+  .legal-header nav a {
+    font-size: 12px;
+  }
+
+  .legal-intro {
+    padding: 38px 0 26px;
+  }
+
+  .legal-layout {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    padding-bottom: 48px;
+  }
+
+  .legal-toc {
+    position: static;
+    padding: 15px 18px;
+  }
+
+  .legal-toc summary {
+    cursor: pointer;
+  }
+}
+
+@media (max-width: 420px) {
+  .legal-shell {
+    width: calc(100% - 24px);
+  }
+
+  .legal-header {
+    gap: 12px;
+  }
+
+  .legal-brand img {
+    width: 106px;
+  }
+
+  .legal-header nav {
+    gap: 10px;
+  }
+
+  .legal-header nav a {
+    font-size: 12px;
+  }
+
+  .legal-document {
+    padding: 22px 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
